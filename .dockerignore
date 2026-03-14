@@ -1,0 +1,9 @@
+__pycache__/
+.env
+.git
+.github
+chroma_db/
+*.pdf
+*.wav
+*.mp3
+*.m4a

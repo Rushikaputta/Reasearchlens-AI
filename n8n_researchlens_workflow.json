@@ -1,0 +1,50 @@
+{
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "researchlens",
+        "options": {}
+      },
+      "id": "e8d641d9-7243-4f9e-a89c-85a0c89736f3",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ],
+      "webhookId": "researchlens"
+    },
+    {
+      "parameters": {
+        "fromEmail": "your-email@example.com",
+        "toEmail": "={{ $json.body.email }}",
+        "subject": "=Research Summary: {{ $json.body.query }}",
+        "text": "=Summary:\n\n{{ $json.body.summary }}",
+        "options": {}
+      },
+      "id": "f9b8c2a3-d4e5-4f6a-b7c8-901234567890",
+      "name": "Send Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 1,
+      "position": [
+        500,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
