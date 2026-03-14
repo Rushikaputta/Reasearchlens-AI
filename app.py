@@ -11,6 +11,16 @@ from dotenv import load_dotenv
 # Load env variables
 load_dotenv()
 
+# Streamlit Cloud Secret Fallback
+def get_secret(key, default):
+    return st.secrets.get(key, os.environ.get(key, default))
+
+# Ensure environment variables are set for sub-modules
+if "OLLAMA_BASE_URL" not in os.environ and "OLLAMA_BASE_URL" in st.secrets:
+    os.environ["OLLAMA_BASE_URL"] = st.secrets["OLLAMA_BASE_URL"]
+if "N8N_WEBHOOK_URL" not in os.environ and "N8N_WEBHOOK_URL" in st.secrets:
+    os.environ["N8N_WEBHOOK_URL"] = st.secrets["N8N_WEBHOOK_URL"]
+
 st.set_page_config(layout="wide", page_title="ResearchLens AI")
 
 st.title("ResearchLens AI Assistant")
